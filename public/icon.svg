@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c0a0e"/>
+      <stop offset="100%" stop-color="#110d14"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="50%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#e879f9"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Background -->
+  <rect width="32" height="32" rx="8" fill="url(#bg)"/>
+  <!-- Border glow -->
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="url(#neon)" stroke-width="1.5" opacity="0.4"/>
+  <!-- BQ letters stylized -->
+  <text x="16" y="22" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="14" fill="url(#neon)" filter="url(#glow)">BQ</text>
+  <!-- Decorative pixel dots -->
+  <circle cx="6" cy="6" r="1.5" fill="#f472b6" opacity="0.6"/>
+  <circle cx="26" cy="26" r="1.5" fill="#fb7185" opacity="0.6"/>
+</svg>

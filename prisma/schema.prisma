@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String         @id @default(cuid())
+  name          String?
+  email         String         @unique
+  password      String // Para autenticação por credenciais
+  createdAt     DateTime       @default(now())
+  progress      UserProgress[]
+}
+
+model Phase {
+  id          String  @id @default(cuid())
+  title       String
+  description String
+  order       Int     @unique // Controla a sequência das fases
+  quests      Quest[]
+}
+
+model Quest {
+  id           String         @id @default(cuid())
+  title        String
+  description  String
+  content      String // Explicação em formato markdown
+  videoUrl     String?
+  instructions String // Instruções do exercício prático (markdown)
+  order        Int // Controla a sequência dentro da fase
+  phaseId      String
+  phase        Phase          @relation(fields: [phaseId], references: [id])
+  progress     UserProgress[]
+
+  @@unique([phaseId, order])
+}
+
+model UserProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  questId     String
+  completedAt DateTime @default(now())
+  solutionUrl String? // URL do repositório GitHub com a solução
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quest       Quest    @relation(fields: [questId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questId])
+}
